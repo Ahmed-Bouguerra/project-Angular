@@ -1,0 +1,60 @@
+<div class="login-container">
+  <div class="login-box">
+    <div class="moto-header">
+      <div class="logo">M</div>
+      <h2>Connexion</h2>
+      <p>Accédez à votre espace motard</p>
+    </div>
+
+    <div *ngIf="message" class="error">
+      {{ message }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          id="email"
+          formControlName="email" 
+          type="email" 
+          placeholder="votre@email.com"
+          [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+        >
+        <div class="error-text" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          <span>⚠️</span>
+          <span *ngIf="form.get('email')?.errors?.['required']">L'email est requis</span>
+          <span *ngIf="form.get('email')?.errors?.['email']">Format d'email invalide</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input 
+          id="password"
+          formControlName="password" 
+          type="password" 
+          placeholder="••••••••"
+          [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+        >
+        <div class="error-text" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          <span>⚠️</span>
+          <span *ngIf="form.get('password')?.errors?.['required']">Le mot de passe est requis</span>
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="submit-btn"
+        [disabled]="form.invalid || isLoading"
+        [title]="form.invalid ? 'Veuillez remplir tous les champs correctement' : ''"
+      >
+        <span *ngIf="!isLoading">Se connecter</span>
+        <span *ngIf="isLoading">Connexion en cours...</span>
+      </button>
+
+      <div class="register-link">
+        <a [routerLink]="['/register']">Créer un compte</a>
+      </div>
+    </form>
+  </div>
+</div>

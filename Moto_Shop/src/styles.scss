@@ -1,0 +1,7 @@
+@use '../src/app/styles/styles.scss' as var;  // "as var" pour préfixer les variables
+
+body {
+  background-color: var.$secondary-color;
+  color: var.$text-color;
+  font-family: var.$font-base;
+}

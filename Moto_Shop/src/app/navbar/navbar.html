@@ -1,0 +1,16 @@
+<nav>
+  <div class="logo">MotoShop</div>
+  <div class="nav-links">
+    <a routerLink="/" class="nav-link">Accueil</a>
+    
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/login" class="btn-auth">Connexion</a>
+      <a routerLink="/register" class="btn-auth btn-register">Inscription</a>
+    }
+    
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/profile" class="btn-profile">Mon compte</a>
+      <button (click)="logout()" class="btn-logout">Déconnexion</button>
+    }
+  </div>
+</nav>

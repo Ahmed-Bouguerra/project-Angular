@@ -1,0 +1,42 @@
+<div class="home-container">
+  <h1>Nos Motos</h1>
+  
+  <div class="motos-grid">
+    <div 
+      class="moto-card" 
+      *ngFor="let m of motos"
+      [attr.data-brand]="m.brand"
+    >
+      <div class="moto-image">
+        <img 
+          [src]="getMotoImage(m.brand, m.id)" 
+          [alt]="m.name"
+          class="moto-img"
+          (error)="handleImageError($event)"
+        >
+        <div class="brand-badge">{{ m.brand }}</div>
+      </div>
+      
+      <div class="moto-content">
+        <h3>{{ m.name }}</h3>
+        <div class="specs">
+          <span class="spec-item">
+            <i class="icon">⚙️</i>
+            {{ getEngineSpec(m.brand) }}
+          </span>
+          <span class="spec-item">
+            <i class="icon">📏</i>
+            {{ getSizeSpec(m.brand) }}
+          </span>
+        </div>
+        
+        <div class="price-container">
+          <div class="price">
+            <span class="currency">€</span>
+            <span class="amount">{{ m.price.toLocaleString() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

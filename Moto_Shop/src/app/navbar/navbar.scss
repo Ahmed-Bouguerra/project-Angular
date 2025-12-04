@@ -1,0 +1,140 @@
+@use '../styles/styles.scss' as var;
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var.$primary-color;
+  padding: 1rem 2rem;
+  border-bottom: 2px solid darken(var.$primary-color, 10%);
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+
+    // Style pour les liens normaux
+    .nav-link {
+      color: #fff;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      padding: 0.5rem 0;
+
+      &:hover {
+        color: var.$accent-color;
+        transform: translateY(-2px);
+      }
+    }
+
+    // Style pour les boutons de connexion/inscription
+    .btn-auth {
+      background-color: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+
+      &:hover {
+        background-color: #fff;
+        color: var.$primary-color;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      &.btn-register {
+        background-color: var.$accent-color;
+        border-color: var.$accent-color;
+        
+        &:hover {
+          background-color: lighten(var.$accent-color, 10%);
+          border-color: lighten(var.$accent-color, 10%);
+          color: #fff;
+        }
+      }
+    }
+
+    // Style pour le bouton de déconnexion
+    .btn-logout {
+      background-color: transparent;
+      border: 2px solid #ff4444;
+      color: #ff4444;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 0.5rem;
+
+      &:hover {
+        background-color: #ff4444;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(255, 68, 68, 0.3);
+      }
+    }
+
+    // Style pour le bouton profil
+    .btn-profile {
+      background-color: transparent;
+      border: 2px solid #4CAF50;
+      color: #4CAF50;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+
+      &:hover {
+        background-color: #4CAF50;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+      }
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .nav-links {
+      flex-direction: column;
+      width: 100%;
+      gap: 1rem;
+
+      .nav-link,
+      .btn-auth,
+      .btn-profile,
+      .btn-logout {
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem;
+        margin-left: 0;
+      }
+
+      .btn-auth,
+      .btn-profile,
+      .btn-logout {
+        border-radius: 8px;
+      }
+    }
+  }
+}
