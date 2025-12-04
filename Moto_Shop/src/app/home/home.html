@@ -1,42 +1,64 @@
-<div class="home-container">
-  <h1>Nos Motos</h1>
-  
-  <div class="motos-grid">
-    <div 
-      class="moto-card" 
-      *ngFor="let m of motos"
-      [attr.data-brand]="m.brand"
-    >
-      <div class="moto-image">
+<!-- home.html -->
+<mat-toolbar color="primary" class="toolbar">
+  <mat-toolbar-row>
+    <span>MotoMarket 🏍️</span>
+    <span class="spacer"></span>
+    <button mat-icon-button matTooltip="Filtrer">
+      <mat-icon>filter_list</mat-icon>
+    </button>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<div class="container">
+  <mat-grid-list cols="3" rowHeight="500px" gutterSize="20px">
+    <mat-grid-tile *ngFor="let moto of motos; let i = index">
+      <mat-card appearance="outlined" class="moto-card">
         <img 
-          [src]="getMotoImage(m.brand, m.id)" 
-          [alt]="m.name"
-          class="moto-img"
+          mat-card-image 
+          [src]="getMotoImage(moto.brand, moto.id)"
+          [alt]="moto.name"
           (error)="handleImageError($event)"
+          class="moto-image"
         >
-        <div class="brand-badge">{{ m.brand }}</div>
-      </div>
-      
-      <div class="moto-content">
-        <h3>{{ m.name }}</h3>
-        <div class="specs">
-          <span class="spec-item">
-            <i class="icon">⚙️</i>
-            {{ getEngineSpec(m.brand) }}
-          </span>
-          <span class="spec-item">
-            <i class="icon">📏</i>
-            {{ getSizeSpec(m.brand) }}
-          </span>
-        </div>
         
-        <div class="price-container">
-          <div class="price">
-            <span class="currency">€</span>
-            <span class="amount">{{ m.price.toLocaleString() }}</span>
+        <mat-card-header>
+          <mat-card-title>{{ moto.name }}</mat-card-title>
+          <mat-card-subtitle>{{ moto.brand }}</mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <div class="price-section">
+            <h2 class="price">{{ moto.price | currency:'EUR':'symbol':'1.0-0' }}</h2>
+            <mat-chip-set>
+              <mat-chip color="primary" highlighted>
+                {{ getEngineSpec(moto.brand).split(',')[0] }}
+              </mat-chip>
+            </mat-chip-set>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
+          
+          <div class="specs">
+            <div class="spec-item">
+              <mat-icon>engineering</mat-icon>
+              <span>{{ getEngineSpec(moto.brand) }}</span>
+            </div>
+            <div class="spec-item">
+              <mat-icon>straighten</mat-icon>
+              <span>{{ getSizeSpec(moto.brand) }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions align="end">
+          <button mat-button color="warn" (click)="viewDetails(moto)">
+            <mat-icon>remove_red_eye</mat-icon>
+            Détails
+          </button>
+          <button mat-raised-button color="primary">
+            <mat-icon>shopping_cart</mat-icon>
+            Acheter
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </mat-grid-tile>
+  </mat-grid-list>
 </div>

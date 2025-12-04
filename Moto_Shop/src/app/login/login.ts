@@ -28,7 +28,10 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Le formulaire est déjà initialisé dans le constructeur
+    // Si l'utilisateur est déjà connecté, rediriger vers la home
+    if (this.auth.isLoggedIn()) {
+      this.router.navigate(['/']);
+    }
   }
 
   async submit() {
@@ -42,7 +45,10 @@ export class LoginComponent implements OnInit {
     this.message = '';
 
     try {
-      await this.auth.login(this.form.value.email, this.form.value.password);
+      console.log('Tentative de connexion avec:', this.form.value.email);
+      const result = await this.auth.login(this.form.value.email, this.form.value.password);
+      console.log('Résultat login:', result);
+      
       this.message = 'Connexion réussie ! Redirection en cours...';
       
       // Redirection après 1 seconde
@@ -51,6 +57,7 @@ export class LoginComponent implements OnInit {
       }, 1000);
       
     } catch (err: any) {
+      console.error('Erreur login:', err);
       this.message = err.message || 'Erreur de connexion';
     } finally {
       this.isLoading = false;
